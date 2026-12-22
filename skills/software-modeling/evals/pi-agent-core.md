@@ -1,7 +1,68 @@
 # Pi Agent Core：一轮工具调用
 版本：617e7da0bd6958c390fb4c2fa78b03a7fb4313e1；范围：packages/agent 的一次提示与并行工具调用。不解释 CLI、持久会话、具体模型供应商或整仓架构。
 
-## 总览
+## 图形导览（新增示例）
+
+### 架构总览
+
+```mermaid
+flowchart LR
+    App["调用者"] --> Agent["Agent：实例状态"]
+    subgraph Core["Pi Agent Core"]
+        Agent --> Loop["agent-loop：本轮上下文"]
+        Loop --> Tool["工具执行"]
+    end
+    Loop --> Model["外部模型接口"]
+    Loop -->|事件| Agent
+    Agent -->|订阅事件| App
+```
+
+### 核心概念与状态归属
+
+```mermaid
+classDiagram
+    class Agent {
+        实例消息记录
+        待执行工具 ID
+    }
+    class RunContext {
+        本轮模型上下文
+    }
+    class ToolCall {
+        调用 ID
+    }
+    class ToolResult {
+        关联调用 ID
+    }
+    Agent ..> RunContext : 传入初始快照
+    RunContext --> ToolResult : 追加有序结果
+    ToolCall --> ToolResult : 执行产生
+```
+
+### 主链路：工具 B 先完成
+
+```mermaid
+sequenceDiagram
+    participant U as 调用者或观察者
+    participant A as Agent
+    participant L as agent-loop
+    participant M as 模型接口
+    U->>A: prompt
+    A->>L: 配置和上下文快照
+    L->>M: 请求模型
+    M-->>L: 工具调用 A, B
+    Note over L: 并行执行，B 先完成
+    L-->>A: B 完成事件
+    A-->>U: B 完成
+    L-->>A: A 完成事件
+    A-->>U: A 完成
+    Note over L: 对话结果仍按 A, B 追加
+    L->>M: 未满足终止条件时继续
+```
+
+这三张图用同一份源码证据 E1–E3。以下试跑结果来自图形版之前的验收，不等于图形版已经另做盲读。
+
+## 说明
 Agent 是调用者面对的门面，持有单实例运行状态、消息记录和待处理工具 ID，把工作交给 agent-loop。agent-loop 管一轮内的上下文推进：请求模型；有工具调用则执行并把结果写进当前运行上下文，再按循环规则继续请求模型。外部的流式模型函数是输入依赖，不在本包实现。
 
 ## 核心链路
