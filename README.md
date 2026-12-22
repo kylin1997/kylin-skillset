@@ -10,7 +10,7 @@
 把本仓库的整个 `skills/software-modeling/` 目录复制到**目标仓库**下；已有同名目录时先对比版本再替换，不要混用新旧文件。
 
 - [Codex](https://developers.openai.com/api/reference/cli)：`.agents/skills/software-modeling/`，可用 `$software-modeling`。
-- [Claude Code](https://code.claude.com/docs/en/extend-claude-code)：`.claude/skills/software-modeling/`，可尝试 `/software-modeling`。也可以直接说“使用 software-modeling Skill”。
+- [Claude Code](https://code.claude.com/docs/en/skills)：`.claude/skills/software-modeling/`，可尝试 `/software-modeling`。也可以直接说“使用 software-modeling Skill”。
 
 在目标仓库开启会话，再复制下面最接近当前任务的示例。不要求一次跑完整流程。只要求分析或设计时不会修改业务代码；要保存模型、实现代码或提交时，在请求里明确范围。
 
