@@ -42,3 +42,7 @@
 - **Agent 的入口**：默认 `docs/software-model/agent-model.md`，按需找职责、状态、规则、代码定位与测试。[Pi Agent 索引示例](skills/software-modeling/evals/pi-agent-core-agent.md)
 
 短入口按需加载手册；路径索引、版本差异和证据路径检查可由本地脚本完成，不需要额外安装模型工具。[建模与选图](skills/software-modeling/references/view-selection.md) · [验收方式](skills/software-modeling/references/pilot.md)
+
+### 图形模板与示例
+
+[图形模板索引](skills/software-modeling/templates/diagrams/README.md) 包含 C4 逐层架构、领域模型、ER、时序、状态、业务流程、数据流、部署等可复制的 Mermaid 小示例，以及选用条件和出图检查。它们是可独立迭代的素材，Skill 仅加载本轮实际需要的模板。
